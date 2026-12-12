@@ -56,7 +56,8 @@ def tools():
         if not path:
             say(WARN if tool in ("claude", "docker") else BAD, tool, f"not found, needed for {why}")
             continue
-        out = subprocess.run([tool, "--version"], capture_output=True, text=True, timeout=20, check=False).stdout.strip().splitlines()
+        #out = subprocess.run([tool, "--version"], capture_output=True, text=True, timeout=20, check=False).stdout.strip().splitlines()
+        out = subprocess.run([shutil.which(tool) or tool, "--version"], capture_output=True, text=True, timeout=20, check=False).stdout.strip().splitlines()
         say(OK, tool, out[0] if out else path)
     say(OK if (HERE / "widget" / "node_modules").exists() else WARN, "widget packages",
         "installed" if (HERE / "widget" / "node_modules").exists() else "not yet: cd widget && npm ci")
